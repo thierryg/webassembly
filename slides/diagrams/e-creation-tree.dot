@@ -1,0 +1,11 @@
+digraph creation {
+  rankdir=LR; bgcolor=transparent;
+  node [shape=box style="rounded,filled" fontname="DejaVu Sans" fontsize=12];
+  edge [color="#4a5568"];
+  hello [label="hello.c" fillcolor="#ebf4ff" color="#2b6cb0"];
+  emcc [label="emcc" shape=ellipse fillcolor="#e9d8fd" color="#6b46c1"];
+  html [label="index.html" fillcolor="#fefcbf" color="#b7791f"];
+  js [label="index.js" fillcolor="#fefcbf" color="#b7791f"];
+  wasm [label="index.wasm" fillcolor="#c6f6d5" color="#276749"];
+  hello -> emcc; emcc -> html; emcc -> js; emcc -> wasm;
+}

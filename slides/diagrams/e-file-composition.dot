@@ -1,0 +1,9 @@
+digraph composition {
+  bgcolor=transparent;
+  node [shape=box style="rounded,filled" fontname="DejaVu Sans" fontsize=12];
+  edge [color="#4a5568" arrowhead=none];
+  html [label="index.html\n(loads the page)" fillcolor="#fefcbf" color="#b7791f"];
+  js [label="index.js\n(JS glue code)" fillcolor="#ebf4ff" color="#2b6cb0"];
+  wasm [label="index.wasm\n(binary module)" fillcolor="#c6f6d5" color="#276749"];
+  html -> js; html -> wasm;
+}

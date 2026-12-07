@@ -1,0 +1,14 @@
+digraph toolchain {
+  rankdir=LR; bgcolor=transparent;
+  node [shape=box style="rounded,filled" fontname="DejaVu Sans" fontsize=12 color="#2b6cb0" fillcolor="#ebf4ff"];
+  edge [color="#4a5568" fontname="DejaVu Sans" fontsize=10];
+  src [label="C / C++\n(or any LLVM\nlanguage)"];
+  clang [label="Clang / LLVM"];
+  ir [label="LLVM\nbitcode"];
+  binaryen [label="Binaryen"];
+  wasm [label=".wasm\nmodule" fillcolor="#e9d8fd" color="#6b46c1"];
+  glue [label=".js glue\n(C++ ↔ Web)" fillcolor="#fefcbf" color="#b7791f"];
+  html [label=".html\ndemo page" fillcolor="#fefcbf" color="#b7791f"];
+  src -> clang -> ir -> binaryen -> wasm;
+  binaryen -> glue; binaryen -> html;
+}

@@ -1,0 +1,14 @@
+digraph pipeline {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#2c3e50", fillcolor="#eaf2fb"];
+  edge [color="#2c3e50", fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_src { label="Source languages"; style=dashed; color="#95a5a6";
+    c [label="C / C++"]; rust [label="Rust"]; other [label="Go, C#, …"]; }
+  llvm [label="LLVM\n(Emscripten,\nclang --target=wasm32)", fillcolor="#fdf0d5"];
+  wasm [label=".wasm\n(binary module)\n+ .js glue", fillcolor="#d5f5e3"];
+  subgraph cluster_run { label="Execution"; style=dashed; color="#95a5a6";
+    browser [label="Browser VM\n(V8, SpiderMonkey)"]; rt [label="Standalone runtime\n(Wasmer, Wasmtime,\nWasmEdge)"]; }
+  native [label="Native code\n(x86-64, ARM)", fillcolor="#fadbd8"];
+  c->llvm; rust->llvm; other->llvm; llvm->wasm;
+  wasm->browser; wasm->rt; browser->native [label="JIT/AOT"]; rt->native [label="JIT/AOT"];
+}

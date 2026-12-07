@@ -1,0 +1,20 @@
+# Build output
+slides/build/
+*.o
+*.a
+
+# Emscripten lab artifacts (helloworld emits index.* ; others emit *.wasm.js)
+web/helloworld/index.html
+web/helloworld/index.js
+web/helloworld/index.wasm
+web/helloworld/index.simplefile.html
+web/**/*.wasm.js
+web/**/a.out.*
+
+# Native-port checkouts (cloned by the Makefiles)
+other/ImageMagick/ImageMagick/
+other/TensorFlow/tensorflow/
+other/Vlc/vlc.js/
+
+# OS cruft
+.DS_Store
