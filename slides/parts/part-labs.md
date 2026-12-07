@@ -258,3 +258,32 @@ A pointer returned to JavaScript is just a **number** — an offset into
 Drag the slider to change the brightness threshold; the C filter reprocesses the
 canvas pixels live.
 :::
+
+## Beyond C: the same labs in other languages {.dense}
+
+C/Emscripten is only one on-ramp. WebAssembly is a **portable target** for many
+languages, and a **portable module** that many hosts can run. The repository
+mirrors the labs above across the ecosystem (one `make`-driven directory each):
+
+::: columns
+::: column
+### Compile *to* WASM
+- **Rust** — `rustc` + `wasm-bindgen`/`wasm-pack` (browser) or `wasm32-wasi`
+  (standalone). → `rust/`
+- **Go** — standard toolchain, `GOOS=js GOARCH=wasm` + `wasm_exec.js`; **TinyGo**
+  for small modules and WASI. → `go/`
+- **AssemblyScript** — a TypeScript subset compiled by `asc` (Binaryen). → `nodejs/assemblyscript-sum/`
+:::
+::: column
+### Run WASM as a *host*
+- **Node.js** — ships the `WebAssembly` API and a `node:wasi` runner. → `nodejs/run-wasm-from-node/`
+- **Python** — the `wasmtime` (or `wasmer`) package loads and calls modules;
+  **Pyodide** runs CPython itself in the browser. → `python/run-wasm-from-python/`
+:::
+:::
+
+::: tip
+The boundary crossing is the same idea everywhere — export a function, call it
+with plain values — only the glue differs: `EMSCRIPTEN_KEEPALIVE`/`ccall` (C),
+`#[wasm_bindgen]` (Rust), `syscall/js` (Go), ESM bindings (AssemblyScript).
+:::

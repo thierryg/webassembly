@@ -1,0 +1,14 @@
+{
+  "name": "assemblyscript-sum",
+  "version": "0.1.0",
+  "description": "Write WebAssembly in AssemblyScript (TypeScript-like), run it from Node.js",
+  "type": "module",
+  "scripts": {
+    "asbuild": "asc assembly/index.ts --outFile build/index.wasm --bindings esm --optimize",
+    "start": "node run.mjs",
+    "test": "npm run asbuild && node run.mjs"
+  },
+  "devDependencies": {
+    "assemblyscript": "^0.27.0"
+  }
+}

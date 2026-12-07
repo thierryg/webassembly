@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Go + WebAssembly — call a Go function from JS</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 3rem; }
+    input { width: 5rem; }
+    #result { font-size: 1.4rem; color: #0b7285; }
+  </style>
+</head>
+<body>
+  <h1>Call a Go function from JavaScript</h1>
+  <p>
+    <input id="a" type="number" value="2"> +
+    <input id="b" type="number" value="3">
+    <button id="go" disabled>Compute in WASM</button>
+  </p>
+  <p id="result">Loading WebAssembly module&hellip;</p>
+
+  <script src="wasm_exec.js"></script>
+  <script>
+    const go = new Go();
+    WebAssembly.instantiateStreaming(fetch("main.wasm"), go.importObject)
+      .then((result) => {
+        go.run(result.instance);           // registers window.goSum
+        const btn = document.getElementById("go");
+        const out = document.getElementById("result");
+        out.textContent = "Ready. goSum() is exported by the Go module.";
+        btn.disabled = false;
+        btn.addEventListener("click", () => {
+          const a = Number(document.getElementById("a").value);
+          const b = Number(document.getElementById("b").value);
+          out.textContent = `goSum(${a}, ${b}) = ${goSum(a, b)}`;
+        });
+      })
+      .catch((err) => {
+        document.getElementById("result").textContent = "Failed to load: " + err;
+        console.error(err);
+      });
+  </script>
+</body>
+</html>

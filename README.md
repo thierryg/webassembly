@@ -12,7 +12,10 @@ What was added to the original:
   Emscripten toolchain, the Hello-World creation tree and the three-file layout;
 - consolidated **glossary** and **references** sections;
 - the lab sources under `web/` and the native-port recipes under `other/`, with
-  comments translated to English.
+  comments translated to English;
+- **cross-language labs** mirroring the C/Emscripten ones — the same examples in
+  **Rust**, **Go**, **AssemblyScript**, and as **Node.js / Python** hosts — so
+  you can compare toolchains (`rust/`, `go/`, `nodejs/`, `python/`).
 
 ## Contents
 
@@ -25,7 +28,11 @@ What was added to the original:
 | `slides/theme.css` | Slide layout and styles |
 | `slides/images/raw/` | Illustrations extracted from the original PDF |
 | `slides/diagrams/*.dot` | Graphviz diagrams, rendered to SVG at build time |
-| `web/` | Lab code — Hello World, calling WASM from JS, arrays & linear memory |
+| `web/` | Lab code (**C / Emscripten**) — Hello World, calling WASM from JS, arrays & linear memory |
+| `rust/` | **Rust** labs — Hello World (WASI), calling a Rust function from JS (wasm-bindgen) |
+| `go/` | **Go** labs — Hello World (browser), calling a Go function from JS (`syscall/js`) |
+| `nodejs/` | **Node.js** labs — running a module (Node as host), and **AssemblyScript** (write WASM in a TS-like language) |
+| `python/` | **Python** lab — running a module from Python (`wasmtime`), plus a Pyodide note |
 | `other/` | Native-port recipes — ImageMagick, TensorFlow Lite, VLC |
 | `fr/` | The original French deck (PDF), kept for reference |
 
@@ -57,20 +64,34 @@ the PDF, and reports every slide whose content does not fit the page. Slide synt
 
 ## Running the labs
 
-Each lab needs **Emscripten** (`emcc`):
+The same two examples — a "hello world" and "call a function across the WASM
+boundary" — are provided in several languages so you can compare toolchains.
+Each lab directory has its own `Makefile` (`make check | build | run | clean`)
+and `README.md`.
+
+| Dir | Language | Toolchain needed | Build-verified here |
+|---|---|---|---|
+| `web/` | C / C++ | Emscripten (`emcc`) | — (emcc absent) |
+| `rust/` | Rust | `rustup` + `wasm-pack` | — (rustup absent) |
+| `go/` | Go | `go` (std toolchain) | **yes** (`go build` + `go vet`) |
+| `nodejs/run-wasm-from-node/` | — (host) | Node.js + WABT (`wat2wasm`) | **yes** (runs end-to-end) |
+| `nodejs/assemblyscript-sum/` | AssemblyScript | `npm i assemblyscript` | — (no network) |
+| `python/run-wasm-from-python/` | — (host) | `pip install wasmtime` + WABT | module yes, glue convention |
 
 ```sh
-sudo apt install emscripten        # Linux (Ubuntu 22.04+)
-# or: brew install emscripten      # macOS
+# examples:
+sudo apt install emscripten        # C/Emscripten labs (web/)
+rustup target add wasm32-wasi      # Rust labs (rust/)
+sudo apt install wabt              # Node/Python host labs (wat2wasm)
+
+cd go/helloworld-js && make run    # e.g. serve the Go lab on http://localhost:8080/
 ```
 
-Then, in any lab directory:
-
-```sh
-make run        # build with emcc and serve on http://localhost:8080/
-```
-
-See the deck's **Hands-on labs** section for a walkthrough of each example.
+The "build-verified" column marks which labs were actually compiled/run while
+assembling this repo; the rest follow the official conventions of their
+toolchain (and are not self-contained, like the `other/` recipes) because that
+toolchain was unavailable on the assembly machine. See the deck's **Hands-on
+labs** section for a walkthrough.
 
 ## Credits and license
 

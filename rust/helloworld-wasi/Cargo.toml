@@ -1,0 +1,13 @@
+[package]
+name = "helloworld-wasi"
+version = "0.1.0"
+edition = "2021"
+description = "Hello World compiled to WebAssembly/WASI, for a standalone runtime"
+
+[[bin]]
+name = "helloworld-wasi"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "s"   # optimize for size
+lto = true

@@ -11,6 +11,24 @@ web/helloworld/index.simplefile.html
 web/**/*.wasm.js
 web/**/a.out.*
 
+# Go lab artifacts (compiled module + runtime shim copied in by the Makefile)
+go/**/main.wasm
+go/**/wasm_exec.js
+
+# Rust lab artifacts (cargo build output and wasm-pack bundle)
+rust/**/target/
+rust/call-from-js/pkg/
+rust/**/Cargo.lock
+
+# Node.js / Python host labs (sum.wasm is built from sum.wat by wat2wasm)
+nodejs/**/sum.wasm
+python/**/sum.wasm
+
+# AssemblyScript lab
+nodejs/assemblyscript-sum/node_modules/
+nodejs/assemblyscript-sum/build/
+package-lock.json
+
 # Native-port checkouts (cloned by the Makefiles)
 other/ImageMagick/ImageMagick/
 other/TensorFlow/tensorflow/

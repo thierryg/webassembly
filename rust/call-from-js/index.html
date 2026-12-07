@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rust + WebAssembly — call a Rust function from JS</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 3rem; }
+    input { width: 5rem; }
+    #result { font-size: 1.4rem; color: #0b7285; }
+  </style>
+</head>
+<body>
+  <h1>Call a Rust function from JavaScript</h1>
+  <p>
+    <input id="a" type="number" value="2"> +
+    <input id="b" type="number" value="3">
+    <button id="go">Compute in WASM</button>
+  </p>
+  <p id="result">Loading WebAssembly module&hellip;</p>
+
+  <!-- `wasm-pack build --target web` generates ./pkg/call_from_js.js, an ES
+       module that loads and wires up the .wasm for you. -->
+  <script type="module">
+    import init, { sum, greet } from "./pkg/call_from_js.js";
+
+    async function main() {
+      await init();                      // fetch + instantiate the .wasm
+      const out = document.getElementById("result");
+      out.textContent = greet();
+      document.getElementById("go").addEventListener("click", () => {
+        const a = Number(document.getElementById("a").value);
+        const b = Number(document.getElementById("b").value);
+        out.textContent = `sum(${a}, ${b}) = ${sum(a, b)}`;
+      });
+    }
+    main();
+  </script>
+</body>
+</html>
