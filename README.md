@@ -11,11 +11,11 @@ What was added to the original:
 - **Graphviz diagrams** rendered at build time — the compilation pipeline, the
   Emscripten toolchain, the Hello-World creation tree and the three-file layout;
 - consolidated **glossary** and **references** sections;
-- the lab sources under `web/` and the native-port recipes under `other/`, with
+- the lab sources under `examples/web/` and the native-port recipes under `examples/other/`, with
   comments translated to English;
 - **cross-language labs** mirroring the C/Emscripten ones — the same examples in
   **Rust**, **Go**, **AssemblyScript**, and as **Node.js / Python** hosts — so
-  you can compare toolchains (`rust/`, `go/`, `nodejs/`, `python/`).
+  you can compare toolchains (`examples/rust/`, `examples/go/`, `examples/nodejs/`, `examples/python/`).
 
 ## Contents
 
@@ -28,12 +28,12 @@ What was added to the original:
 | `slides/theme.css` | Slide layout and styles |
 | `slides/images/raw/` | Illustrations extracted from the original PDF |
 | `slides/diagrams/*.dot` | Graphviz diagrams, rendered to SVG at build time |
-| `web/` | Lab code (**C / Emscripten**) — Hello World, calling WASM from JS, arrays & linear memory |
-| `rust/` | **Rust** labs — Hello World (WASI), calling a Rust function from JS (wasm-bindgen) |
-| `go/` | **Go** labs — Hello World (browser), calling a Go function from JS (`syscall/js`) |
-| `nodejs/` | **Node.js** labs — running a module (Node as host), and **AssemblyScript** (write WASM in a TS-like language) |
-| `python/` | **Python** lab — running a module from Python (`wasmtime`), plus a Pyodide note |
-| `other/` | Native-port recipes — ImageMagick, TensorFlow Lite, VLC |
+| `examples/web/` | Lab code (**C / Emscripten**) — Hello World, calling WASM from JS, arrays & linear memory |
+| `examples/rust/` | **Rust** labs — Hello World (WASI), calling a Rust function from JS (wasm-bindgen) |
+| `examples/go/` | **Go** labs — Hello World (browser), calling a Go function from JS (`syscall/js`) |
+| `examples/nodejs/` | **Node.js** labs — running a module (Node as host), and **AssemblyScript** (write WASM in a TS-like language) |
+| `examples/python/` | **Python** lab — running a module from Python (`wasmtime`), plus a Pyodide note |
+| `examples/other/` | Native-port recipes — ImageMagick, TensorFlow Lite, VLC |
 | `fr/` | The original French deck (PDF), kept for reference |
 
 ## Outline
@@ -71,12 +71,12 @@ and `README.md`.
 
 | Dir | Language | Toolchain needed | Build-verified here |
 |---|---|---|---|
-| `web/` | C / C++ | Emscripten (`emcc`) | — (emcc absent) |
-| `rust/` | Rust | `rustup` + `wasm-pack` | — (rustup absent) |
-| `go/` | Go | `go` (std toolchain) | **yes** (`go build` + `go vet`) |
-| `nodejs/run-wasm-from-node/` | — (host) | Node.js + WABT (`wat2wasm`) | **yes** (runs end-to-end) |
-| `nodejs/assemblyscript-sum/` | AssemblyScript | `npm i assemblyscript` | — (no network) |
-| `python/run-wasm-from-python/` | — (host) | `pip install wasmtime` + WABT | module yes, glue convention |
+| `examples/web/` | C / C++ | Emscripten (`emcc`) | — (emcc absent) |
+| `examples/rust/` | Rust | `rustup` + `wasm-pack` | — (rustup absent) |
+| `examples/go/` | Go | `go` (std toolchain) | **yes** (`go build` + `go vet`) |
+| `examples/nodejs/run-wasm-from-node/` | — (host) | Node.js + WABT (`wat2wasm`) | **yes** (runs end-to-end) |
+| `examples/nodejs/assemblyscript-sum/` | AssemblyScript | `npm i assemblyscript` | — (no network) |
+| `examples/python/run-wasm-from-python/` | — (host) | `pip install wasmtime` + WABT | module yes, glue convention |
 
 ```sh
 # examples:
@@ -89,7 +89,7 @@ cd go/helloworld-js && make run    # e.g. serve the Go lab on http://localhost:8
 
 The "build-verified" column marks which labs were actually compiled/run while
 assembling this repo; the rest follow the official conventions of their
-toolchain (and are not self-contained, like the `other/` recipes) because that
+toolchain (and are not self-contained, like the `examples/other/` recipes) because that
 toolchain was unavailable on the assembly machine. See the deck's **Hands-on
 labs** section for a walkthrough.
 

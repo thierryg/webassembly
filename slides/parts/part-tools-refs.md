@@ -105,11 +105,11 @@ imaging, machine learning and even whole games and bootloaders:
 ::: column
 - **FFmpeg** — <https://github.com/ffmpegwasm/ffmpeg.wasm>
 - **GStreamer** — gstwasm, GStreamer for the web
-- **ImageMagick** — image processing (see `other/ImageMagick/`)
-- **TensorFlow Lite** — on-device inference (`other/TensorFlow/`)
+- **ImageMagick** — image processing (see `examples/other/ImageMagick/`)
+- **TensorFlow Lite** — on-device inference (`examples/other/TensorFlow/`)
 :::
 ::: column
-- **VLC** — `vlc.js` (see `other/Vlc/`)
+- **VLC** — `vlc.js` (see `examples/other/Vlc/`)
 - **bareDOOM** — DOOM on the barebox bootloader, even on a RISC-V emulator
   compiled to WASM
 - **TIC-80** — a fantasy console (LINE LIFF)
@@ -122,7 +122,7 @@ imaging, machine learning and even whole games and bootloaders:
 
 ## Porting a native project — the pattern {.dense}
 
-The `other/` examples all follow the same Emscripten recipe: configure with
+The `examples/other/` examples all follow the same Emscripten recipe: configure with
 `emconfigure`, build with `emmake`, then link with `emcc`.
 
 ```sh
@@ -198,7 +198,7 @@ media buffers. `-s MODULARIZE=1` wraps the output as a factory you `await`.
   content into **US technical English**, and adds diagrams, a compilation-pipeline
   illustration and consolidated glossary and reference sections.
 - Source of this edition: the Markdown deck in `slides/`, the build script
-  `slides/build-slides.sh`, and the lab code under `web/` and `other/` (see the
+  `slides/build-slides.sh`, and the lab code under `examples/web/` and `examples/other/` (see the
   repository `README.md`).
 
 ## Thank you {.shot}

@@ -4,35 +4,35 @@ slides/build/
 *.a
 
 # Emscripten lab artifacts (helloworld emits index.* ; others emit *.wasm.js)
-web/helloworld/index.html
-web/helloworld/index.js
-web/helloworld/index.wasm
-web/helloworld/index.simplefile.html
-web/**/*.wasm.js
-web/**/a.out.*
+examples/web/helloworld/index.html
+examples/web/helloworld/index.js
+examples/web/helloworld/index.wasm
+examples/web/helloworld/index.simplefile.html
+examples/web/**/*.wasm.js
+examples/web/**/a.out.*
 
 # Go lab artifacts (compiled module + runtime shim copied in by the Makefile)
-go/**/main.wasm
-go/**/wasm_exec.js
+examples/go/**/main.wasm
+examples/go/**/wasm_exec.js
 
 # Rust lab artifacts (cargo build output and wasm-pack bundle)
-rust/**/target/
-rust/call-from-js/pkg/
-rust/**/Cargo.lock
+examples/rust/**/target/
+examples/rust/call-from-js/pkg/
+examples/rust/**/Cargo.lock
 
 # Node.js / Python host labs (sum.wasm is built from sum.wat by wat2wasm)
-nodejs/**/sum.wasm
-python/**/sum.wasm
+examples/nodejs/**/sum.wasm
+examples/python/**/sum.wasm
 
 # AssemblyScript lab
-nodejs/assemblyscript-sum/node_modules/
-nodejs/assemblyscript-sum/build/
+examples/nodejs/assemblyscript-sum/node_modules/
+examples/nodejs/assemblyscript-sum/build/
 package-lock.json
 
 # Native-port checkouts (cloned by the Makefiles)
-other/ImageMagick/ImageMagick/
-other/TensorFlow/tensorflow/
-other/Vlc/vlc.js/
+examples/other/ImageMagick/ImageMagick/
+examples/other/TensorFlow/tensorflow/
+examples/other/Vlc/vlc.js/
 
 # OS cruft
 .DS_Store

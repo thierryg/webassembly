@@ -593,7 +593,7 @@ That is what we are after. So there is a real, valid reason for WASM."
 
 ## Labs — the Git repository {.dense}
 
-All three labs live in this repository, under `web/`:
+All three labs live in this repository, under `examples/web/`:
 
 ```text
 web/
@@ -684,7 +684,7 @@ warning: Loading from a file URI is not supported in most browsers.
 that way, for security reasons. Serve the folder over HTTP instead:
 
 ```sh
-cd web/helloworld/ && python3 -m http.server 8080   # or: make run
+cd examples/web/helloworld/ && python3 -m http.server 8080   # or: make run
 ```
 
 ## Lab 1 — the single-file option {.dense}
@@ -860,16 +860,16 @@ mirrors the labs above across the ecosystem (one `make`-driven directory each):
 ::: column
 ### Compile *to* WASM
 - **Rust** — `rustc` + `wasm-bindgen`/`wasm-pack` (browser) or `wasm32-wasi`
-  (standalone). → `rust/`
+  (standalone). → `examples/rust/`
 - **Go** — standard toolchain, `GOOS=js GOARCH=wasm` + `wasm_exec.js`; **TinyGo**
-  for small modules and WASI. → `go/`
-- **AssemblyScript** — a TypeScript subset compiled by `asc` (Binaryen). → `nodejs/assemblyscript-sum/`
+  for small modules and WASI. → `examples/go/`
+- **AssemblyScript** — a TypeScript subset compiled by `asc` (Binaryen). → `examples/nodejs/assemblyscript-sum/`
 :::
 ::: column
 ### Run WASM as a *host*
-- **Node.js** — ships the `WebAssembly` API and a `node:wasi` runner. → `nodejs/run-wasm-from-node/`
+- **Node.js** — ships the `WebAssembly` API and a `node:wasi` runner. → `examples/nodejs/run-wasm-from-node/`
 - **Python** — the `wasmtime` (or `wasmer`) package loads and calls modules;
-  **Pyodide** runs CPython itself in the browser. → `python/run-wasm-from-python/`
+  **Pyodide** runs CPython itself in the browser. → `examples/python/run-wasm-from-python/`
 :::
 :::
 
@@ -985,11 +985,11 @@ imaging, machine learning and even whole games and bootloaders:
 ::: column
 - **FFmpeg** — <https://github.com/ffmpegwasm/ffmpeg.wasm>
 - **GStreamer** — gstwasm, GStreamer for the web
-- **ImageMagick** — image processing (see `other/ImageMagick/`)
-- **TensorFlow Lite** — on-device inference (`other/TensorFlow/`)
+- **ImageMagick** — image processing (see `examples/other/ImageMagick/`)
+- **TensorFlow Lite** — on-device inference (`examples/other/TensorFlow/`)
 :::
 ::: column
-- **VLC** — `vlc.js` (see `other/Vlc/`)
+- **VLC** — `vlc.js` (see `examples/other/Vlc/`)
 - **bareDOOM** — DOOM on the barebox bootloader, even on a RISC-V emulator
   compiled to WASM
 - **TIC-80** — a fantasy console (LINE LIFF)
@@ -1002,7 +1002,7 @@ imaging, machine learning and even whole games and bootloaders:
 
 ## Porting a native project — the pattern {.dense}
 
-The `other/` examples all follow the same Emscripten recipe: configure with
+The `examples/other/` examples all follow the same Emscripten recipe: configure with
 `emconfigure`, build with `emmake`, then link with `emcc`.
 
 ```sh
@@ -1078,7 +1078,7 @@ media buffers. `-s MODULARIZE=1` wraps the output as a factory you `await`.
   content into **US technical English**, and adds diagrams, a compilation-pipeline
   illustration and consolidated glossary and reference sections.
 - Source of this edition: the Markdown deck in `slides/`, the build script
-  `slides/build-slides.sh`, and the lab code under `web/` and `other/` (see the
+  `slides/build-slides.sh`, and the lab code under `examples/web/` and `examples/other/` (see the
   repository `README.md`).
 
 ## Thank you {.shot}
